@@ -1,0 +1,40 @@
+name: bomb-lab
+
+services:
+  app:
+    image: bomb-lab-docker:local
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8080:3101"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3101"
+      BOMB_PATH: /opt/bomb/bomb
+      ALLOWED_ORIGINS: http://127.0.0.1:8080,http://localhost:8080
+      HOME: /tmp
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3101/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 15s
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+    pids_limit: 256
+    mem_limit: 1g
+    cpus: 2.0
+    stop_grace_period: 10s
+    restart: unless-stopped

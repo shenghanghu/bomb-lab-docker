@@ -1,0 +1,18 @@
+node_modules/
+dist/
+dist-server/
+output/
+.vite/
+.playwright-cli/
+*.log
+.DS_Store
+Thumbs.db
+.env.local
+
+# Bomb Lab course archive and extracted files are local-only.
+/lab/*
+
+# Local environment overrides may contain machine-specific paths.
+.env
+.env.*
+!.env.example
